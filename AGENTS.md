@@ -2,7 +2,9 @@
 
 ## 跨 agent 上下文
 
-### 每次接手时执行
+### 会话开场同步与接手
+
+进入明确项目任务、恢复工作或查询最新进度时，先按 shareENV `docs/operations.md` 的“会话开场同步”执行；显式只读、暂停和排除指令优先。
 
 1. 用户或协作方要求接手本项目、或收到跨 agent 交接提示时，先在当前仓库执行只读检查：`git remote -v`、`git branch --show-current`、`git rev-parse HEAD`、`git status --short`。涉及额外的 Git 查询使用 `git -c core.hooksPath=NUL ...` 临时绕过 Hooks，不修改 Git 配置。预期 GitHub owner/repo 为 `sam-yao-gz/codex-quota-router`；以实际 remote 为准，发现与预期 remote 不一致时先报障，不能按目录名瞎猜。
 2. 按用户级 `AGENTS.md` 读取官方 `recall`，用现有 `agentmemory_remote.memory_search` 先查业务桶，仅需元规则或跨端通信时查 shareENV 桶。远端失败就报告；`codex-knowledge` 只用于用户明确要求的本机历史查询，不作默认入口或回退。可按任务收窄下列查询：
